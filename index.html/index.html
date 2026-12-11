@@ -1,13 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Newcastle Liquor Demo</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#f4f4f4}header{background:#111;color:#fff;padding:14px;text-align:center}header h1{margin:0;font-size:24px}header p{margin:4px 0;color:#ffc107}.hero{margin:12px;background:#ffcc00;border-radius:16px;padding:16px;text-align:center}.grid{padding:10px 16px 120px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#fff;border-radius:16px;overflow:hidden}.card img{width:100%;height:110px;object-fit:cover}.body{padding:10px}.body h3{margin:0;font-size:15px}.price{font-weight:900;font-size:18px}.add{width:100%;background:#111;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:900;margin-top:6px}.cart{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:900}.cart button{background:#25D366;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:900}</style></head><body>
+<header><h1>🍻 NEWCASTLE LIQUOR DEMO</h1><p>Fast Delivery • Cold • Cash / Card</p><p style="color:#fff;font-size:12px">Demo by Ntobeko • 060 220 0251</p></header>
+<div class="hero"><b>🔥 TODAY SPECIAL:</b> Buy 2 Castle 6-packs, Get Free Ice!<br><b>Free Delivery Over R500</b></div>
+<div class="grid" id="shop"></div>
 <div style="margin:16px;background:#fff;border-radius:18px;padding:16px;border:2px solid #111">
 <h2 style="margin:0;text-align:center">⚖️ Mr D vs YOUR OWN APP</h2>
 <table style="width:100%;margin-top:12px;border-collapse:collapse;font-size:14px">
 <tr style="background:#111;color:#fff"><th style="padding:10px;text-align:left"></th><th style="padding:10px">Mr D</th><th style="padding:10px">Your App</th></tr>
-<tr style="border-bottom:1px solid #eee"><td style="padding:10px"><b>Commission per order</b></td><td style="padding:10px;color:#c00;font-weight:900">22% - 30%</td><td style="padding:10px;color:#0a8;font-weight:900">0% ✅</td></tr>
+<tr style="border-bottom:1px solid #eee"><td style="padding:10px"><b>Commission</b></td><td style="padding:10px;color:#c00;font-weight:900">22% - 30%</td><td style="padding:10px;color:#0a8;font-weight:900">0% ✅</td></tr>
 <tr style="border-bottom:1px solid #eee"><td style="padding:10px"><b>On R10,000 sales</b></td><td style="padding:10px;color:#c00;font-weight:900">You lose R2,200</td><td style="padding:10px;color:#0a8;font-weight:900">You keep R10,000</td></tr>
-<tr style="border-bottom:1px solid #eee"><td style="padding:10px"><b>Monthly fee</b></td><td style="padding:10px">R2,200+ (hidden)</td><td style="padding:10px">R500 flat</td></tr>
-<tr><td style="padding:10px"><b>Who owns customers?</b></td><td style="padding:10px">Mr D owns them</td><td style="padding:10px">YOU own them</td></tr>
-</table>
+<tr style="border-bottom:1px solid #eee"><td style="padding:10px"><b>Monthly fee</b></td><td style="padding:10px">R2,200+ hidden</td><td style="padding:10px">R500 flat</td></tr>
+<tr><td style="padding:10px"><b>Who owns customers?</b></td><td style="padding:10px">Mr D owns them</td><td style="padding:10px">YOU own them</td></tr></table>
 <p style="text-align:center;background:#ffecec;padding:10px;border-radius:10px;font-weight:800">💰 Save R2,200 EVERY MONTH. Pay R500 once. Keep everything.</p>
-<a href="https://wa.me/27602200251?text=Hi%20Ntobeko!%20I%20saw%20Mr%20D%20takes%2022%25.%20I%20want%20my%20own%20app%20with%200%25%20commission" style="display:block;text-align:center;background:#111;color:#fff;padding:13px;border-radius:12px;font-weight:900;text-decoration:none">✅ Get My Own App - 0% Commission</a>
-<p style="text-align:center;font-size:12px;color:#777;margin-top:8px">Mr D charges 15-30% commission in South Africa. Source: Competition Commission Report.</p>
-</div>
+<a href="https://wa.me/27602200251?text=Hi%20Ntobeko!%20I%20want%20my%20own%20app%20with%200%25%20commission" style="display:block;text-align:center;background:#111;color:#fff;padding:13px;border-radius:12px;font-weight:900;text-decoration:none">✅ Get My Own App - 0% Commission</a></div>
+<div class="cart"><span id="cartLabel">🛒 0 items • R0</span><button onclick="checkout()">Checkout →</button></div>
+<script>
+const products=[{n:"Castle Lager 6x500ml",p:145,img:"https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?w=600&q=80"},{n:"Black Label 6x500ml",p:149,img:"https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=600&q=80"},{n:"Savanna Dry 6x500ml",p:175,img:"https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=600&q=80"},{n:"Hunters Dry 6x500ml",p:168,img:"https://images.unsplash.com/photo-1598306442928-4d90f32c6866?w=600&q=80"},{n:"Smirnoff 750ml",p:215,img:"https://images.unsplash.com/photo-1614313511387-1436a4480ebb?w=600&q=80"},{n:"Klipdrift 750ml",p:245,img:"https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&q=80"},{n:"Coca-Cola 2L x2",p:65,img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600&q=80"},{n:"Ice 5kg",p:40,img:"https://images.unsplash.com/photo-1564419320461-6870880221ad?w=600&q=80"}];
+let cart={};function render(){document.getElementById('shop').innerHTML=products.map(x=>`<div class="card"><img src="${x.img}"><div class="body"><h3>${x.n}</h3><div class="price">R${x.p}</div><button class="add" onclick="add('${x.n}')">+ Add</button></div></div>`).join('')}
+function add(n){cart[n]=(cart[n]||0)+1;let c=Object.values(cart).reduce((a,b)=>a+b,0);let t=Object.entries(cart).reduce((s,[k,q])=>s+products.find(p=>p.n==k).p*q,0);document.getElementById('cartLabel').innerText=`🛒 ${c} items • R${t}`}
+function checkout(){let msg=`Hi! ORDER:\n\n${Object.entries(cart).map(([k,q])=>`• ${q}x ${k}`).join('\n')}\n\nTotal: ${document.getElementById('cartLabel').innerText}`;window.open('https://wa.me/27602200251?text='+encodeURIComponent(msg),'_blank')}
+render();
+</script></body></html>
